@@ -1,0 +1,25 @@
+---
+import { market } from "../data/market";
+
+interface Props {
+  href?: string;
+  markSize?: number;
+}
+
+const { href, markSize = 36 } = Astro.props;
+const Tag = href ? "a" : "p";
+---
+
+<Tag class:list={["brand", href ? undefined : "foot-brand"]} href={href} aria-label={market.brand}>
+  <img
+    class="brand-mark"
+    src="/favicon.svg"
+    width={markSize}
+    height={markSize}
+    alt=""
+  />
+  <span class="wordmark">
+    <span class="wordmark-town">{market.brandTown}</span>
+    <span class="wordmark-suffix">{market.brandSuffix}</span>
+  </span>
+</Tag>

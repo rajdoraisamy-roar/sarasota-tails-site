@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import Newsletter from "../components/Newsletter.astro";
+import { market } from "../data/market";
+---
+
+<Base
+  title={`About — ${market.brand}`}
+  description={market.about.paragraphs[0]}
+  current="/about/"
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Home</a> / About</p>
+      <p class="eyebrow">{market.about.eyebrow}</p>
+      <h1>{market.about.heading}</h1>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="prose">
+      {market.about.paragraphs.map((p) => <p>{p}</p>)}
+      <p>
+        Corrections: <a href={`mailto:${market.contactEmail}`}>{market.contactEmail}</a>.
+        This is a contact address for the project, not a shelter intake line.
+      </p>
+
+      <h2 id="credits">Photographs</h2>
+      <p>
+        Every photograph on this site is a licensed stock image. None of them are animals, places, or people from {market.regionName}, and they should not be read as local documentation. They are here for warmth, not as evidence.
+      </p>
+      <ul>
+        {market.photos.map((photo) => (
+          <li>
+            {photo.photographer ? (
+              <>Photo by <a href={photo.pageUrl}>{photo.photographer}</a> on Unsplash.</>
+            ) : (
+              <><a href={photo.pageUrl}>Photograph on Unsplash</a>. The photographer's name was not independently confirmed at build time — use the Unsplash page for the official byline.</>
+            )}
+            {photo.note && <> {photo.note}</>}
+          </li>
+        ))}
+      </ul>
+
+      <h2>A note on what is still being checked</h2>
+      <p>
+        The practical checklists (search the house, walk the block, withhold an identifying detail) are general advice. Named county departments, phone numbers, hold periods, park lists, community groups, beach rules, and legal requirements are only published as confirmed after they are verified. Until then they appear as placeholders or as clearly marked pending items. We would rather leave a gap than invent a phone number.
+      </p>
+      </div>
+    </div>
+  </section>
+  <Newsletter />
+</Base>

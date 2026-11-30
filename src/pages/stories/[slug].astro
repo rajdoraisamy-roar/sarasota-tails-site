@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import Newsletter from "../../components/Newsletter.astro";
+import { market } from "../../data/market";
+import { stories } from "../../data/stories";
+
+export function getStaticPaths() {
+  return stories.map((s) => ({
+    params: { slug: s.slug },
+    props: { story: s },
+  }));
+}
+
+const { story } = Astro.props;
+const title = `${story.title} — ${market.brand}`;
+---
+
+<Base title={title} description={story.summary} current="/stories/">
+  <article class="page-hero">
+    <div class="wrap prose">
+      <p class="eyebrow">
+        <a href="/stories/">Stories</a>
+        {story.date && <> · {story.date}</>}
+        {story.place && <> · {story.place}</>}
+      </p>
+      <h1>{story.title}</h1>
+      <p class="lede">{story.summary}</p>
+      <div class="story-body" set:html={story.bodyHtml} />
+    </div>
+  </article>
+
+  <Newsletter />
+</Base>

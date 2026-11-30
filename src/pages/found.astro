@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import Steps from "../components/Steps.astro";
+import Newsletter from "../components/Newsletter.astro";
+import Directory from "../components/Directory.astro";
+import { market } from "../data/market";
+---
+
+<Base
+  title={`You found someone's animal — ${market.brand}`}
+  description={market.found.kicker}
+  current="/found/"
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Home</a> / Found a pet</p>
+      <p class="eyebrow">{market.found.eyebrow}</p>
+      <h1>{market.found.heading}</h1>
+      <p class="lede" style="margin-top:1rem;">{market.found.kicker}</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <Steps steps={market.found.steps} />
+      <p class="note">{market.found.note}</p>
+      <Directory />
+    </div>
+  </section>
+  <Newsletter />
+</Base>

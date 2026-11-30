@@ -1,0 +1,66 @@
+---
+import { market } from "../data/market";
+import BrandLockup from "./BrandLockup.astro";
+
+const year = new Date().getFullYear();
+const credits = market.photos.filter((p) => p.photographer || p.pageUrl);
+const liveSocial = market.social.filter((s) => s.url);
+const pendingSocial = market.social.filter((s) => !s.url);
+const pendingHandle = pendingSocial[0]?.handle
+  ? `@${pendingSocial[0].handle}`
+  : "";
+const pendingLabels = pendingSocial.map((s) => s.label);
+function oxford(list: string[]) {
+  if (list.length <= 1) return list[0] ?? "";
+  if (list.length === 2) return `${list[0]} and ${list[1]}`;
+  return `${list.slice(0, -1).join(", ")}, and ${list[list.length - 1]}`;
+}
+---
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div>
+      <BrandLockup />
+      <p class="foot-meta">{market.footerLine}</p>
+      <p class="foot-meta">
+        Not a rescue, shelter, or veterinary practice. © {year}
+      </p>
+    </div>
+    <div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/lost/">Lost a pet</a>
+        <a href="/found/">Found a pet</a>
+        <a href="/adopt/">Adopt</a>
+        <a href="/places/">Places</a>
+        <a href="/stories/">Stories</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+      <div class="foot-social">
+        {liveSocial.map((s) => (
+          <a href={s.url} rel="me">{s.handle ? `${s.label} @${s.handle}` : s.label}</a>
+        ))}
+        {pendingSocial.length > 0 && (
+          <p class="social-pending">
+            {pendingHandle ? `${pendingHandle} on ${oxford(pendingLabels)}` : oxford(pendingLabels)}
+            {" "}— coming soon
+          </p>
+        )}
+      </div>
+      <p class="foot-credits" style="margin-top:1rem;">
+        Photographs from Unsplash, used under the Unsplash License. They are stock images, not local animals.
+        {credits.map((c, i) => (
+          <>
+            {i > 0 && " "}
+            {c.photographer ? (
+              <><a href={c.pageUrl}>Photo by {c.photographer}</a>.</>
+            ) : (
+              <><a href={c.pageUrl}>Unsplash photo</a>.</>
+            )}
+          </>
+        ))}
+        See <a href="/about/#credits">credits</a>.
+      </p>
+    </div>
+  </div>
+</footer>

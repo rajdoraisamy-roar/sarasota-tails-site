@@ -1,0 +1,14 @@
+---
+import type { Step } from "../data/types";
+interface Props { questions: Step[]; }
+const { questions } = Astro.props;
+---
+
+<div class="qgrid">
+  {questions.map((q) => (
+    <article class="qcard">
+      <h3>{q.title}</h3>
+      <p>{q.body}</p>
+    </article>
+  ))}
+</div>

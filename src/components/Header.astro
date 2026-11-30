@@ -1,0 +1,64 @@
+---
+import BrandLockup from "./BrandLockup.astro";
+
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+
+const nav = [
+  { label: "Lost a pet", href: "/lost/" },
+  { label: "Found a pet", href: "/found/" },
+  { label: "Adopt", href: "/adopt/" },
+  { label: "Places", href: "/places/" },
+  { label: "Stories", href: "/stories/" },
+  { label: "About", href: "/about/" },
+];
+---
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head" id="site-head">
+  <div class="head-inner">
+    <BrandLockup href="/" />
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-nav-toggle
+    >
+      Menu
+    </button>
+    <nav class="nav" id="site-nav" data-nav>
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          aria-current={current === item.href ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+      <a class="nav-cta" href="/#community">Get the Thursday email</a>
+    </nav>
+    <a class="nav-cta nav-cta-bar" href="/#community">Get the Thursday email</a>
+  </div>
+</header>
+
+<script>
+  const head = document.getElementById("site-head");
+  const toggle = document.querySelector("[data-nav-toggle]");
+  if (head && toggle instanceof HTMLButtonElement) {
+    const setOpen = (open: boolean) => {
+      head.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Close" : "Menu";
+    };
+    toggle.addEventListener("click", () => setOpen(!head.classList.contains("is-open")));
+    document.getElementById("site-nav")?.addEventListener("click", (e) => {
+      if (e.target instanceof HTMLAnchorElement) setOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+  }
+</script>

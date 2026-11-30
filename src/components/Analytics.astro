@@ -1,0 +1,34 @@
+---
+import { siteConfig } from "../data/config";
+
+const { analytics } = siteConfig;
+const on = analytics.provider !== "none";
+---
+
+{on && analytics.provider === "plausible" && analytics.plausibleDomain && (
+  <script
+    defer
+    data-domain={analytics.plausibleDomain}
+    src={analytics.plausibleSrc}
+  />
+)}
+
+{on && analytics.provider === "cloudflare" && analytics.cloudflareBeaconToken && (
+  <script
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={JSON.stringify({ token: analytics.cloudflareBeaconToken })}
+  />
+)}
+
+{on && analytics.provider === "ga4" && analytics.ga4MeasurementId && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${analytics.ga4MeasurementId}`}></script>
+    <script is:inline define:vars={{ id: analytics.ga4MeasurementId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", id, { anonymize_ip: true });
+    </script>
+  </>
+)}

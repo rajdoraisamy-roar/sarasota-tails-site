@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Sarasota Tails">
+  <circle cx="24" cy="24" r="24" fill="#16302a"/>
+  <path d="M13.5 31.5c1.2-9.8 8-16.7 16.8-16.7 4.6 0 8.2 2.4 8.2 6.1 0 3.2-2.6 5.4-5.9 5.4-3.4 0-5.4-2.3-4.9-5.2 2.6.7 5.2.1 5.2-2 0-2.4-2.9-3.8-6.6-3.8-7.2 0-12.8 6.2-14 15.2"
+        fill="none" stroke="#d9a441" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="18.2" cy="33.2" r="2.15" fill="#d9a441"/>
+</svg>

@@ -1,0 +1,26 @@
+---
+import { market } from "../data/market";
+const { directory } = market;
+---
+
+<section class="directory" id="directory" aria-labelledby="dir-heading">
+  <h3 id="dir-heading">{directory.heading}</h3>
+  <p class="dir-intro">{directory.intro}</p>
+  <div class="dir-list">
+    {directory.entries.map((entry) => (
+      <article class:list={["dir-card", entry.verified && "is-verified"]}>
+        <p class="dir-cat">{entry.category}</p>
+        {entry.name ? (
+          <strong>{entry.name}</strong>
+        ) : (
+          <span class="dir-placeholder-name">Name pending verification</span>
+        )}
+        {entry.phone && <p>Phone: <a href={`tel:${entry.phone.replace(/[^\d+]/g, "")}`}>{entry.phone}</a></p>}
+        {entry.hours && <p>{entry.hours}</p>}
+        {entry.url && <p><a href={entry.url}>Official website</a></p>}
+        {entry.notes && <p>{entry.notes}</p>}
+        <span class="verify-flag">{entry.verified ? "Verified" : "Pending verification"}</span>
+      </article>
+    ))}
+  </div>
+</section>

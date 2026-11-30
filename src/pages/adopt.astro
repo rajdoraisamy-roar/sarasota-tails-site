@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import Questions from "../components/Questions.astro";
+import Newsletter from "../components/Newsletter.astro";
+import Directory from "../components/Directory.astro";
+import { market } from "../data/market";
+---
+
+<Base
+  title={`Five questions before you adopt — ${market.brand}`}
+  description={market.adopt.kicker}
+  current="/adopt/"
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Home</a> / Adopt</p>
+      <p class="eyebrow">{market.adopt.eyebrow}</p>
+      <h1>{market.adopt.heading}</h1>
+      <p class="lede" style="margin-top:1rem;">{market.adopt.kicker}</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <figure style="margin-bottom:2rem; max-width: 720px;">
+        <div class="photo-frame ratio-3x2">
+          <img src="/images/walk-dogs.jpg" alt={market.photos.find(p => p.file.includes("walk"))?.alt || ""} width="1600" height="941" />
+        </div>
+        <figcaption class="photo-credit-inline">Stock photograph — not a local adoption.</figcaption>
+      </figure>
+      <Questions questions={market.adopt.questions} />
+      <p class="note">{market.adopt.note}</p>
+      <Directory />
+    </div>
+  </section>
+  <Newsletter />
+</Base>

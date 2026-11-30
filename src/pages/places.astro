@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/Base.astro";
+import Places from "../components/Places.astro";
+import Newsletter from "../components/Newsletter.astro";
+import Directory from "../components/Directory.astro";
+import { market } from "../data/market";
+---
+
+<Base
+  title={`Dog-friendly rules in ${market.regionName} — ${market.brand}`}
+  description={market.places.kicker}
+  current="/places/"
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Home</a> / Places</p>
+      <p class="eyebrow">{market.places.eyebrow}</p>
+      <h1>{market.places.heading}</h1>
+      <p class="lede" style="margin-top:1rem;">{market.places.kicker}</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="photo-frame ratio-3x2" style="margin-bottom:2rem;">
+        <img src="/images/dogs-running.jpg" alt={market.photos.find(p => p.file.includes("running"))?.alt || ""} width="1600" height="1068" />
+      </div>
+      <Places cards={market.places.cards} />
+      <p class="note">{market.places.note}</p>
+      <Directory />
+    </div>
+  </section>
+  <Newsletter />
+</Base>

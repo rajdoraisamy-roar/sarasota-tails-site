@@ -1,0 +1,78 @@
+---
+import { siteConfig } from "../data/config";
+import { market } from "../data/market";
+
+const { newsletter } = market;
+const cfg = siteConfig.newsletter;
+const live = Boolean(cfg.formUrl && cfg.provider !== "none");
+---
+
+<section class="section section-forest" id="community">
+  <div class="wrap newsletter-inner">
+    <p class="eyebrow">{newsletter.eyebrow}</p>
+    <h2>{newsletter.heading}</h2>
+    <p class="kicker">{newsletter.body}</p>
+
+    {live ? (
+      <form
+        class="newsletter-form"
+        method="post"
+        action={cfg.formUrl}
+        name="newsletter"
+      >
+        {Object.entries(cfg.hiddenFields).map(([name, value]) => (
+          <input type="hidden" name={name} value={value} />
+        ))}
+        {cfg.redirectUrl && <input type="hidden" name="redirect" value={cfg.redirectUrl} />}
+        <div class="hp" aria-hidden="true">
+          <label>
+            Leave this field empty
+            <input type="text" name="website" tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+        <label for="newsletter-email">Email address</label>
+        <div class="row">
+          <input
+            id="newsletter-email"
+            type="email"
+            name={cfg.emailFieldName}
+            required
+            autocomplete="email"
+            inputmode="email"
+            placeholder="you@example.com"
+          />
+          <button class="btn btn-accent" type="submit">{newsletter.ctaLabel}</button>
+        </div>
+        <p class="form-legal">
+          Thursday only. Unsubscribe in one click. See the <a href="/privacy/">privacy page</a>.
+        </p>
+      </form>
+    ) : (
+      <form class="newsletter-form" aria-describedby="form-pending-note">
+        <label for="newsletter-email">Email address</label>
+        <div class="row">
+          <input
+            id="newsletter-email"
+            type="email"
+            name="email"
+            autocomplete="email"
+            inputmode="email"
+            placeholder="you@example.com"
+            disabled
+          />
+          <button class="btn btn-accent" type="button" disabled aria-disabled="true">
+            {newsletter.ctaLabel}
+          </button>
+        </div>
+        <p class="form-pending" id="form-pending-note">
+          Signup is not live yet. The form is built and ready to connect to a newsletter provider — nothing you type here is collected until then.
+        </p>
+        <p class="form-legal">
+          When it is on, it will be one email every Thursday, with a one-click unsubscribe. See the <a href="/privacy/">privacy page</a>.
+        </p>
+      </form>
+    )}
+
+    <p class="note">{newsletter.note} <a href="/lost/" style="color:var(--gold);">Open the sixty-minute checklist.</a></p>
+  </div>
+</section>

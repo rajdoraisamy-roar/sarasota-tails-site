@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/Base.astro";
+import Steps from "../components/Steps.astro";
+import Newsletter from "../components/Newsletter.astro";
+import Directory from "../components/Directory.astro";
+import { market } from "../data/market";
+---
+
+<Base
+  title={`The first sixty minutes — ${market.brand}`}
+  description={market.triage.kicker}
+  current="/lost/"
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Home</a> / Lost a pet</p>
+      <p class="eyebrow">{market.triage.eyebrow}</p>
+      <h1>{market.triage.heading}</h1>
+      <p class="lede" style="margin-top:1rem;">{market.triage.kicker}</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="photo-frame ratio-3x2" style="margin-bottom:2rem; max-width: 720px;">
+        <img src="/images/cat-portrait.jpg" alt="A black-and-white cat at rest — a reminder to search the house first." width="1400" height="963" />
+      </div>
+      <Steps steps={market.triage.steps} />
+      <p class="note">{market.triage.note}</p>
+      <Directory />
+    </div>
+  </section>
+  <Newsletter />
+</Base>

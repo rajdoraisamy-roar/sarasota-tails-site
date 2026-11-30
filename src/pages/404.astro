@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import { market } from "../data/market";
+---
+
+<Base title={`Page not found — ${market.brand}`} description="That page is not here. The lost-pet checklist is.">
+  <section class="empty-page">
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <h1>That page is not here.</h1>
+      <p class="lede">If a pet is missing, you do not need this URL. Use the checklist.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/lost/">Open the sixty-minute checklist</a>
+        <a class="btn btn-ghost" href="/">Go to the home page</a>
+      </div>
+    </div>
+  </section>
+</Base>

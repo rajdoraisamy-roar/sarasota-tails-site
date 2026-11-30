@@ -1,0 +1,19 @@
+---
+import type { Step } from "../data/types";
+interface Props {
+  steps: Step[];
+}
+const { steps } = Astro.props;
+---
+
+<ol class="steps">
+  {steps.map((step, i) => (
+    <li class="step">
+      <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+      <div class="step-body">
+        <h3>{step.title}</h3>
+        <p>{step.body}</p>
+      </div>
+    </li>
+  ))}
+</ol>

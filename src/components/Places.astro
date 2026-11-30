@@ -1,0 +1,16 @@
+---
+import type { PlaceCard } from "../data/types";
+interface Props { cards: PlaceCard[]; }
+const { cards } = Astro.props;
+---
+
+<div class="cardgrid">
+  {cards.map((card) => (
+    <article class="card">
+      <span class="tag">{card.tag}</span>
+      <h3>{card.title}</h3>
+      <p>{card.body}</p>
+      {card.verification && <span class="verify-flag">{card.verification}</span>}
+    </article>
+  ))}
+</div>
