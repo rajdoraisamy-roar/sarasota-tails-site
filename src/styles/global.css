@@ -620,17 +620,23 @@ h3 { font-family: var(--font-sans); letter-spacing: -0.02em; font-weight: 700; }
 }
 .foot-meta, .foot-credits { font-size: 0.85rem; color: var(--ink-soft); }
 .foot-credits a { color: var(--forest-2); }
-.foot-nav, .foot-social {
+.foot-nav, .foot-social, .social-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem 1.2rem;
 }
-.foot-nav a, .foot-social a {
+.foot-nav a, .foot-social a, .social-links a {
   color: var(--forest);
   text-decoration: none;
   font-weight: 700;
   font-size: 0.9rem;
   border-bottom: 2px solid var(--orange);
+}
+.about-social {
+  margin: 0.8rem 0 1.2rem;
+}
+.foot-social .social-links {
+  display: contents;
 }
 .foot-social a.is-pending {
   border-bottom-style: dashed;

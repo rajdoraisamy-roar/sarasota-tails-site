@@ -33,10 +33,12 @@ const market: Market = {
   },
   contactEmail: "raj@roarsarasota.com",
   social: [
-    { label: "Facebook", handle: "sarasotatails", url: "" },
-    { label: "Instagram", handle: "sarasotatails", url: "" },
-    { label: "TikTok", handle: "sarasotatails", url: "" },
-    { label: "YouTube", handle: "sarasotatails", url: "" },
+    { label: "Facebook", handle: "sarasotatails", url: "https://www.facebook.com/profile.php?id=61597250663897" },
+    { label: "Instagram", handle: "sarasotatails", url: "https://www.instagram.com/sarasotatails/" },
+    { label: "YouTube", handle: "sarasotatails", url: "https://www.youtube.com/@sarasotatails" },
+    { label: "X", handle: "sarasotatails", url: "https://x.com/sarasotatails" },
+    // TikTok exists but the public handle is not final — do not link it yet.
+    { label: "TikTok", url: "" },
     { label: "Pinterest", handle: "sarasotatails", url: "" },
   ],
   hero: {

@@ -1,15 +1,16 @@
 ---
 import { market } from "../data/market";
 import BrandLockup from "./BrandLockup.astro";
+import SocialLinks from "./SocialLinks.astro";
 
 const year = new Date().getFullYear();
 const credits = market.photos.filter((p) => p.photographer || p.pageUrl);
-const liveSocial = market.social.filter((s) => s.url);
 const pendingSocial = market.social.filter((s) => !s.url);
-const pendingHandle = pendingSocial[0]?.handle
-  ? `@${pendingSocial[0].handle}`
-  : "";
 const pendingLabels = pendingSocial.map((s) => s.label);
+const pendingHandles = [...new Set(pendingSocial.map((s) => s.handle).filter(Boolean))];
+const allPendingShareHandle =
+  pendingHandles.length === 1 && pendingSocial.every((s) => s.handle === pendingHandles[0]);
+const pendingHandle = allPendingShareHandle ? `@${pendingHandles[0]}` : "";
 function oxford(list: string[]) {
   if (list.length <= 1) return list[0] ?? "";
   if (list.length === 2) return `${list[0]} and ${list[1]}`;
@@ -37,13 +38,10 @@ function oxford(list: string[]) {
         <a href="/privacy/">Privacy</a>
       </nav>
       <div class="foot-social">
-        {liveSocial.map((s) => (
-          <a href={s.url} rel="me">{s.handle ? `${s.label} @${s.handle}` : s.label}</a>
-        ))}
+        <SocialLinks />
         {pendingSocial.length > 0 && (
           <p class="social-pending">
-            {pendingHandle ? `${pendingHandle} on ${oxford(pendingLabels)}` : oxford(pendingLabels)}
-            {" "}— coming soon
+            {pendingHandle ? `${pendingHandle} on ${oxford(pendingLabels)}` : oxford(pendingLabels)} — coming soon
           </p>
         )}
       </div>

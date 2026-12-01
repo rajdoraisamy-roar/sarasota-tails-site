@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Newsletter from "../components/Newsletter.astro";
+import SocialLinks from "../components/SocialLinks.astro";
 import { market } from "../data/market";
 ---
 
@@ -25,6 +26,11 @@ import { market } from "../data/market";
         Corrections: <a href={`mailto:${market.contactEmail}`}>{market.contactEmail}</a>.
         This is a contact address for the project, not a shelter intake line.
       </p>
+      <h2 id="follow">Follow along</h2>
+      <p>
+        The same accounts are linked in the footer of every page.
+      </p>
+      <SocialLinks class="about-social" />
 
       <h2 id="credits">Photographs</h2>
       <p>

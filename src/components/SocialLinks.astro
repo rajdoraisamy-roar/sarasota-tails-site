@@ -1,0 +1,30 @@
+---
+import { market } from "../data/market";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const liveSocial = market.social.filter((s) => s.url);
+---
+
+{
+  liveSocial.length > 0 && (
+    <nav class:list={["social-links", className]} aria-label={`${market.brand} on social media`}>
+      {liveSocial.map((s) => {
+        const visible = s.handle ? `${s.label} @${s.handle}` : s.label;
+        return (
+          <a
+            href={s.url}
+            target="_blank"
+            rel="me noopener noreferrer"
+            aria-label={`${visible} (opens in a new tab)`}
+          >
+            {visible}
+          </a>
+        );
+      })}
+    </nav>
+  )
+}
