@@ -1,0 +1,15 @@
+---
+import SocialLinks from "./SocialLinks.astro";
+
+interface Props {
+  class?: string;
+  headingId?: string;
+}
+
+const { class: className, headingId = "follow-along-heading" } = Astro.props;
+---
+
+<section class:list={["follow-along", className]} aria-labelledby={headingId}>
+  <p class="eyebrow" id={headingId}>Follow along</p>
+  <SocialLinks />
+</section>

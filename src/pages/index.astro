@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Steps from "../components/Steps.astro";
 import Newsletter from "../components/Newsletter.astro";
 import Directory from "../components/Directory.astro";
+import FollowAlong from "../components/FollowAlong.astro";
 import { market } from "../data/market";
 import { stories } from "../data/stories";
 ---
@@ -37,6 +38,12 @@ import { stories } from "../data/stories";
     </div>
     <div class="wrap"><div class="hero-rule"></div></div>
   </section>
+
+  <div class="follow-band">
+    <div class="wrap">
+      <FollowAlong />
+    </div>
+  </div>
 
   <section class="section" aria-labelledby="path-heading">
     <div class="wrap">

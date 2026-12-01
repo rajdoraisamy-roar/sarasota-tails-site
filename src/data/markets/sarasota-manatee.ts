@@ -31,7 +31,7 @@ const market: Market = {
     ogDescription:
       "Lost and found, adoption, and dog-friendly places across Sarasota and Manatee County.",
   },
-  contactEmail: "raj@roarsarasota.com",
+  contactEmail: "sarasotatails@gmail.com",
   social: [
     { label: "Facebook", handle: "sarasotatails", url: "https://www.facebook.com/profile.php?id=61597250663897" },
     { label: "Instagram", handle: "sarasotatails", url: "https://www.instagram.com/sarasotatails/" },

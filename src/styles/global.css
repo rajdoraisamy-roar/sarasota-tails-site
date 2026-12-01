@@ -600,6 +600,25 @@ h3 { font-family: var(--font-sans); letter-spacing: -0.02em; font-weight: 700; }
 .prose ul, .prose ol { margin: 0.8rem 0 0 1.2rem; color: var(--ink-soft); }
 .prose li + li { margin-top: 0.4rem; }
 
+/* ---------- Follow along ---------- */
+.follow-band {
+  padding: 1rem 0 0.15rem;
+}
+.follow-along {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.7rem 1.35rem;
+}
+.follow-along .eyebrow {
+  margin: 0;
+}
+.follow-along-end {
+  margin-top: 2.4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
 /* ---------- Footer ---------- */
 .site-foot {
   border-top: 2px solid var(--forest);

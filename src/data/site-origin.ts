@@ -2,10 +2,9 @@
  * Public origin for canonical tags, Open Graph, and the sitemap.
  * No trailing slash.
  *
- * The launch domain is sarasotatails.com. It is registered; DNS has not
- * been pointed at GitHub Pages yet. To point this build at a temporary
- * host (GitHub Pages project URL, a preview, localhost), set SITE_URL
- * when building:
+ * The public origin is https://sarasotatails.com, served by GitHub Pages.
+ * To point this build at a temporary host (a preview or localhost), set
+ * SITE_URL when building:
  *
  *   SITE_URL=https://rajdoraisamy-roar.github.io/sarasota-tails-site npm run build
  *   SITE_URL=http://127.0.0.1:4321 npm run preview

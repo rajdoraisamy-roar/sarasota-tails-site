@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Steps from "../components/Steps.astro";
 import Newsletter from "../components/Newsletter.astro";
 import Directory from "../components/Directory.astro";
+import FollowAlong from "../components/FollowAlong.astro";
 import { market } from "../data/market";
 ---
 
@@ -25,6 +26,7 @@ import { market } from "../data/market";
       <Steps steps={market.found.steps} />
       <p class="note">{market.found.note}</p>
       <Directory />
+      <FollowAlong class="follow-along-end" headingId="follow-along-found" />
     </div>
   </section>
   <Newsletter />

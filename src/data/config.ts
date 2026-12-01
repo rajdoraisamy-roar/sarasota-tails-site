@@ -11,9 +11,8 @@ export const siteConfig = {
   activeMarketId: "sarasota-manatee",
 
   /**
-   * Public origin, no trailing slash. Default is the chosen launch domain.
+   * Public origin, no trailing slash. Default is https://sarasotatails.com.
    * Override with the SITE_URL env var, or edit DEFAULT_SITE_URL in site-origin.ts.
-   * The domain is registered; DNS is not pointed at hosting yet.
    */
   siteUrl,
 

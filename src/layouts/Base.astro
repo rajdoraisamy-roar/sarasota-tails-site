@@ -15,6 +15,7 @@ interface Props {
   description?: string;
   current?: string;
   ogImage?: string;
+  robots?: string;
 }
 
 const {
@@ -22,6 +23,7 @@ const {
   description = market.seo.metaDescription,
   current,
   ogImage = "/og.jpg",
+  robots,
 } = Astro.props;
 
 const origin = siteConfig.siteUrl.replace(/\/$/, "");
@@ -37,14 +39,15 @@ const ogAbs = origin ? `${origin}${ogImage}` : ogImage;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {canonical && <link rel="canonical" href={canonical} />}
+    {robots && <meta name="robots" content={robots} />}
+    {canonical && !robots?.includes("noindex") && <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#16302a" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={market.brand} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogAbs} />
-    {canonical && <meta property="og:url" content={canonical} />}
+    {canonical && !robots?.includes("noindex") && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

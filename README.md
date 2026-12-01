@@ -24,7 +24,7 @@ The publish folder is `generated/`, not `dist/`, so it is not wiped by box refre
 
 Name the new property `[Town] Tails`, keep coverage copy in that market file, and leave place names, phone numbers, hours, legal claims, and animal stories out until they are verified. Use the directory placeholders.
 
-The public site URL is `https://sarasotatails.com` (`src/data/site-origin.ts`). The domain is registered. GitHub Pages is staged in this repository (see `.github/workflows/deploy.yml` and `public/CNAME`) but is not enabled yet, and DNS has not been pointed at GitHub. Override with the `SITE_URL` environment variable when building for a temporary host.
+The public site URL is `https://sarasotatails.com` (`src/data/site-origin.ts`), served by GitHub Pages from this repository (see `.github/workflows/deploy.yml` and `public/CNAME`). Override with the `SITE_URL` environment variable when building for a temporary host.
 
 ## Connecting the Thursday newsletter
 
@@ -58,7 +58,7 @@ No provider is signed up from this repo.
 
 The site is set up for a custom domain at the root (`site: https://sarasotatails.com`, no `base` path). `public/CNAME` contains `sarasotatails.com`. The GitHub Actions workflow uses `withastro/action` and `actions/deploy-pages` and writes the build to `generated/`.
 
-Do not enable GitHub Pages, change repository Pages settings, or edit DNS without explicit approval. The site is not live yet.
+The site is live at https://sarasotatails.com. Do not change repository Pages settings, the custom domain, or DNS without explicit approval.
 
 ## Pages
 
