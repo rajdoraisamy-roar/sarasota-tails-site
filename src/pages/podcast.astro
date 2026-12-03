@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import { market } from "../data/market";
+import { podcast } from "../data/podcast";
+---
+
+<Base
+  title={`Podcast — ${market.brand}`}
+  description={`${podcast.episodeLabel} of ${market.brand} on Spotify: ${podcast.episodeTitle}.`}
+  current="/podcast/"
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Home</a> / Podcast</p>
+      <p class="eyebrow">Podcast</p>
+      <h1>{podcast.episodeTitle}</h1>
+      <p class="lede" style="margin-top:1rem;">
+        {podcast.episodeLabel} of {market.brand}, on Spotify.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="podcast-embed">
+        <iframe
+          title={`Spotify player: ${podcast.episodeTitle}`}
+          src={podcast.embedUrl}
+          width="100%"
+          height="352"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+        ></iframe>
+      </div>
+      <p class="podcast-links">
+        <a href={podcast.episodeUrl} target="_blank" rel="noopener noreferrer">Listen on Spotify</a>
+        <a href={podcast.showUrl} target="_blank" rel="noopener noreferrer">Open the show</a>
+      </p>
+      <p class="note">{podcast.disclosure}</p>
+    </div>
+  </section>
+</Base>

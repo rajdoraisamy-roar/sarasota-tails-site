@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { siteConfig } from "../data/config";
 
-const paths = ["/", "/lost/", "/found/", "/adopt/", "/places/", "/stories/", "/about/", "/privacy/"];
+const paths = ["/", "/lost/", "/found/", "/adopt/", "/places/", "/stories/", "/podcast/", "/about/", "/privacy/"];
 
 export const GET: APIRoute = ({ site }) => {
   const origin = (siteConfig.siteUrl || site?.origin || "").replace(/\/$/, "") || "";

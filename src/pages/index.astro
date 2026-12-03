@@ -6,6 +6,7 @@ import Directory from "../components/Directory.astro";
 import FollowAlong from "../components/FollowAlong.astro";
 import { market } from "../data/market";
 import { stories } from "../data/stories";
+import { podcast } from "../data/podcast";
 ---
 
 <Base>
@@ -44,6 +45,21 @@ import { stories } from "../data/stories";
       <FollowAlong />
     </div>
   </div>
+
+  <section class="listen-band" aria-labelledby="listen-heading">
+    <div class="wrap listen-inner">
+      <p class="eyebrow" id="listen-heading">Listen</p>
+      <div>
+        <h2 class="listen-title">
+          {podcast.episodeLabel}: {podcast.episodeTitle}
+        </h2>
+        <p class="listen-links">
+          <a href={podcast.episodeUrl} target="_blank" rel="noopener noreferrer">Listen on Spotify</a>
+          <a href="/podcast/">Podcast page</a>
+        </p>
+      </div>
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="path-heading">
     <div class="wrap">
