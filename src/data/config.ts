@@ -17,19 +17,15 @@ export const siteConfig = {
   siteUrl,
 
   newsletter: {
-    provider: "none" as NewsletterProvider,
+    provider: "kit" as NewsletterProvider,
     /**
      * POST action for the signup form. Empty = form is rendered but not live.
-     * Examples (replace placeholders, then set provider):
-     * - Buttondown: https://buttondown.com/api/emails/embed-subscribe/USERNAME
-     * - Kit:        https://app.kit.com/forms/FORM_ID/subscriptions
-     * - MailerLite: the form action from the embed code
-     * - beehiiv:    prefer their embed; or a custom proxy once one exists
-     * - custom:     any HTTPS form action that accepts an email field
+     * Live Kit form: "Sarasota Tails - Thursday email" (ID 10285281).
+     * The official embed posts only email_address; no hidden fields.
      */
-    formUrl: "",
+    formUrl: "https://app.kit.com/forms/10285281/subscriptions",
     /** Kit uses "email_address"; most others use "email". */
-    emailFieldName: "email",
+    emailFieldName: "email_address",
     /**
      * Extra hidden inputs required by the provider (form IDs, tags, list IDs).
      * Never put a secret API key here — it would ship to every visitor.

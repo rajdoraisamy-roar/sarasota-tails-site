@@ -176,9 +176,9 @@ const market: Market = {
   },
   newsletter: {
     eyebrow: "05 — The weekly email",
-    heading: "One email a week. Lost pets, found pets, and what needs a home.",
-    body: "Every Thursday from Sarasota Tails: the animals reported missing in Sarasota and Manatee that week, the ones found and still unclaimed, and the ones at capacity risk. No advertising, no fundraising appeals, no politics. Unsubscribe in one click.",
-    ctaLabel: "Get the Thursday email",
+    heading: "Get the Thursday email",
+    body: "Lost and found pets, local pet news, and what needs a home in Sarasota & Manatee. One short email a week.",
+    ctaLabel: "Sign me up",
     cadence: "Thursday",
     note: "If a pet is missing right now, do not wait for the email. Use the checklist.",
   },

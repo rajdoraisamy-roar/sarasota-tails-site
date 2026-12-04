@@ -19,17 +19,12 @@ const live = Boolean(cfg.formUrl && cfg.provider !== "none");
         method="post"
         action={cfg.formUrl}
         name="newsletter"
+        aria-describedby="newsletter-confirm"
       >
         {Object.entries(cfg.hiddenFields).map(([name, value]) => (
           <input type="hidden" name={name} value={value} />
         ))}
         {cfg.redirectUrl && <input type="hidden" name="redirect" value={cfg.redirectUrl} />}
-        <div class="hp" aria-hidden="true">
-          <label>
-            Leave this field empty
-            <input type="text" name="website" tabindex="-1" autocomplete="off" />
-          </label>
-        </div>
         <label for="newsletter-email">Email address</label>
         <div class="row">
           <input
@@ -43,8 +38,8 @@ const live = Boolean(cfg.formUrl && cfg.provider !== "none");
           />
           <button class="btn btn-accent" type="submit">{newsletter.ctaLabel}</button>
         </div>
-        <p class="form-legal">
-          Thursday only. Unsubscribe in one click. See the <a href="/privacy/">privacy page</a>.
+        <p class="form-legal" id="newsletter-confirm">
+          Check your inbox to confirm. Unsubscribe in one click. See the <a href="/privacy/">privacy page</a>.
         </p>
       </form>
     ) : (

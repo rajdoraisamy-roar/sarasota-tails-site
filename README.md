@@ -28,21 +28,19 @@ The public site URL is `https://sarasotatails.com` (`src/data/site-origin.ts`), 
 
 ## Connecting the Thursday newsletter
 
-The form is already on every main page (`#community`). It stays disabled until you set values in `src/data/config.ts`:
+The Thursday email signup is live. A native HTML form on every main page (`#community`) POSTs `email_address` to the Kit form "Sarasota Tails - Thursday email" (ID 10285281). The official embed has no hidden fields, and the site does not load Kit's `ck.5.js`. Values are in `src/data/config.ts`:
 
 ```ts
 newsletter: {
-  provider: "kit",              // or buttondown | beehiiv | mailerlite | custom
-  formUrl: "https://...",       // the provider's public form action
-  emailFieldName: "email",      // Kit usually wants "email_address"
-  hiddenFields: { /* public form IDs only — never a secret API key */ },
+  provider: "kit",
+  formUrl: "https://app.kit.com/forms/10285281/subscriptions",
+  emailFieldName: "email_address",
+  hiddenFields: {},
   redirectUrl: "",
 }
 ```
 
-Then update `/privacy` by rebuilding (the page already branches on whether the form is live).
-
-Recommended provider, with reasons and costs, is in the project report. Do not create the account or paste a form URL until Raj approves.
+`/privacy` names Kit and explains how to unsubscribe. To pause signup, set `provider` back to `"none"` or clear `formUrl`, then rebuild.
 
 ## Analytics
 
