@@ -40,11 +40,6 @@ function oxford(list: string[]) {
       </nav>
       <div class="foot-social">
         <SocialLinks />
-        {pendingSocial.length > 0 && (
-          <p class="social-pending">
-            {pendingHandle ? `${pendingHandle} on ${oxford(pendingLabels)}` : oxford(pendingLabels)} — coming soon
-          </p>
-        )}
       </div>
       <p class="foot-credits" style="margin-top:1rem;">
         Photographs from Unsplash, used under the Unsplash License, are stock images, not local animals. The photo of Chloe is a family photo.
