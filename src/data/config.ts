@@ -32,7 +32,19 @@ export const siteConfig = {
      */
     hiddenFields: {} as Record<string, string>,
     redirectUrl: "",
+    /**
+     * true once Kit's incentive email on form 10285281 delivers the lost-pet
+     * checklist PDF. Until then the Lost/Found box offers a direct download and
+     * a plain newsletter signup, so nothing on the page over-promises.
+     */
+    checklistByEmail: false,
   },
+
+  /**
+   * Google Search Console HTML-tag verification. Paste only the content value
+   * of the meta tag (not the whole tag), then rebuild. Empty = no tag.
+   */
+  googleSiteVerification: "",
 
   analytics: {
     provider: "none" as AnalyticsProvider,

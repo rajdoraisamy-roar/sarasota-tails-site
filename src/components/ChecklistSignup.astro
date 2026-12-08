@@ -1,0 +1,70 @@
+---
+import { siteConfig } from "../data/config";
+
+interface Props { context?: "lost" | "found" }
+const { context = "lost" } = Astro.props;
+const cfg = siteConfig.newsletter;
+const live = Boolean(cfg.formUrl && cfg.provider !== "none");
+const byEmail = Boolean((cfg as { checklistByEmail?: boolean }).checklistByEmail);
+const id = `checklist-email-${context}`;
+const heading = context === "lost" ? "Want this as a printable checklist?" : "Keep a lost-pet checklist handy";
+const intro = context === "lost"
+  ? "We made a free one-page version you can print or keep on your phone, with local Sarasota and Manatee numbers on it."
+  : "Thanks for helping a lost animal. Grab our free one-page checklist too, so it's there if your own pet ever slips out.";
+---
+
+<aside class="checklist-signup" aria-labelledby={`${id}-h`}>
+  <h2 id={`${id}-h`}>{heading}</h2>
+  <p>{intro}</p>
+  <p class="checklist-download">
+    <a class="btn btn-accent" href="/lost-pet-checklist.pdf" download>Download the checklist (PDF)</a>
+  </p>
+  {live && (
+    <form class="checklist-form" method="post" action={cfg.formUrl}>
+      {Object.entries(cfg.hiddenFields).map(([name, value]) => (
+        <input type="hidden" name={name} value={value} />
+      ))}
+      <label for={id}>
+        {byEmail
+          ? "Or have us email it to you, along with our friendly Thursday pet newsletter:"
+          : "And if you'd like a friendly pet note from your neighbors each Thursday:"}
+      </label>
+      <div class="row">
+        <input id={id} type="email" name={cfg.emailFieldName} required autocomplete="email" inputmode="email" placeholder="you@example.com" />
+        <button class="btn" type="submit">{byEmail ? "Email me the checklist" : "Sign me up"}</button>
+      </div>
+      <p class="form-legal">Free. Unsubscribe anytime. See the <a href="/privacy/">privacy page</a>.</p>
+    </form>
+  )}
+</aside>
+
+<style>
+  .checklist-signup {
+    margin: 2rem 0;
+    padding: 1.4rem 1.5rem;
+    background: var(--paper);
+    border: 2px solid var(--rule);
+    border-left: 6px solid var(--orange);
+    border-radius: 12px;
+    max-width: 44rem;
+  }
+  .checklist-signup h2 { margin: 0 0 0.4rem; font-size: 1.35rem; color: var(--forest); }
+  .checklist-signup p { margin: 0 0 0.8rem; color: var(--ink-soft); }
+  .checklist-download { margin-bottom: 1rem !important; }
+  .checklist-form { display: grid; gap: 8px; }
+  .checklist-form label { font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+  .checklist-form .row { display: flex; flex-direction: column; gap: 8px; }
+  .checklist-form input[type="email"] {
+    width: 100%; padding: 0.7rem 0.8rem; font: inherit;
+    border: 2px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink);
+  }
+  .checklist-form input[type="email"]:focus { outline: none; border-color: var(--orange); }
+  .checklist-form .btn { background: var(--forest); color: var(--sand); }
+  .checklist-form .btn:hover { background: var(--orange); color: #fff; }
+  .checklist-form .form-legal { font-size: 0.85rem; margin: 0; }
+  @media (min-width: 640px) {
+    .checklist-form .row { flex-direction: row; }
+    .checklist-form input[type="email"] { flex: 1; }
+    .checklist-form .btn { flex: none; }
+  }
+</style>
