@@ -47,12 +47,12 @@ export const siteConfig = {
   googleSiteVerification: "XcJIqMX0DGy1aerVSK0Z4f6IxP8xZAdqF6HTRlEQyKE",
 
   analytics: {
-    provider: "none" as AnalyticsProvider,
+    provider: "cloudflare" as AnalyticsProvider,
     /** Plausible: the domain you registered, e.g. "sarasotatails.com" */
     plausibleDomain: "",
     plausibleSrc: "https://plausible.io/js/script.js",
     /** Cloudflare Web Analytics beacon token from the CF dashboard. */
-    cloudflareBeaconToken: "",
+    cloudflareBeaconToken: "064e42239bd94100b7bd01bfba1150a0",
     /** GA4 measurement ID, e.g. "G-XXXXXXXX". Prefer not to use this. */
     ga4MeasurementId: "",
   },

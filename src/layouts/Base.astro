@@ -55,7 +55,7 @@ const ogAbs = origin ? `${origin}${ogImage}` : ogImage;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/og.jpg" />
     {siteConfig.googleSiteVerification && <meta name="google-site-verification" content={siteConfig.googleSiteVerification} />}
-    <Analytics />
+
   </head>
   <body>
     <Header current={current} />
@@ -64,5 +64,6 @@ const ogAbs = origin ? `${origin}${ogImage}` : ogImage;
     </main>
     <Footer />
     <MobileDock />
+    <Analytics />
   </body>
 </html>
