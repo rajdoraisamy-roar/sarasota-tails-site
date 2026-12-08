@@ -1,103 +1,24 @@
 ---
-import Base from "../../../layouts/Base.astro";
-import PreviewBanner from "../../../components/preview/PreviewBanner.astro";
-import TopicIcon from "../../../components/preview/TopicIcon.astro";
+import { siteConfig } from "../../../data/config";
 import { topics } from "../../../data/picker";
 
 export function getStaticPaths() {
   return topics.map((topic) => ({ params: { slug: topic.slug }, props: { topic } }));
 }
 const { topic } = Astro.props;
-const mapUrl = (name: string, address?: string) =>
-  address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name.replace(/ \(.*\)$/, "")}, ${address}`)}` : "";
-const count = topic.sections.reduce((n, s) => n + s.entries.length, 0);
-const mailto = `mailto:sarasotatails@gmail.com?subject=${encodeURIComponent(`A spot we missed: ${topic.title}`)}`;
+const origin = siteConfig.siteUrl.replace(/\/$/, "");
+const target = `/topics/${topic.slug}/`;
 ---
-
-<Base
-  title={`${topic.title} (preview) — Sarasota Tails`}
-  description={topic.intro}
-  robots="noindex, nofollow"
->
-  <PreviewBanner />
-  <article class="topic">
-    <div class="wrap">
-      <p class="crumb"><a href="/preview/home/">&larr; What do you need?</a></p>
-      <div class="topic-head">
-        <span class="tile-icon"><TopicIcon name={topic.icon} /></span>
-        <h1>{topic.title}</h1>
-      </div>
-      <p class="lede">{topic.intro}</p>
-
-      {topic.bullets && (
-        <ul class="topic-bullets">{topic.bullets.map((b) => <li>{b}</li>)}</ul>
-      )}
-
-      {topic.sections.map((s) => (
-        <section class="topic-section">
-          <h2>{s.heading}</h2>
-          {s.flag && <p class="flag">{s.flag}</p>}
-          {s.intro && <p class="sec-intro">{s.intro}</p>}
-          <ul class="topic-items">
-            {s.entries.map((e) => (
-              <li>
-                <strong>{e.name}</strong>
-                {e.address && <span class="addr">{e.address}</span>}
-                {e.note && <span class="enote">{e.note}</span>}
-                <span class="actions">
-                  {e.phone && <a class="act act-call" href={`tel:${e.phone.replace(/[^\d+]/g, "")}`}>Call {e.phone}</a>}
-                  {e.url && <a class="act" href={e.url} rel="noopener" target="_blank">Website</a>}
-                  {e.address && <a class="act" href={mapUrl(e.name, e.address)} rel="noopener" target="_blank">Map</a>}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-
-      {topic.links && (
-        <p class="topic-links">
-          {topic.links.map((l) => <a class="btn btn-primary" href={l.href}>{l.label}</a>)}
-        </p>
-      )}
-
-      {topic.listings && (
-        <div class="listing-note">
-          <p>Listings are for your convenience and aren't endorsements. Call ahead to confirm hours and details.</p>
-          <p><a href={mailto}>Know a great spot we missed? Email us</a></p>
-        </div>
-      )}
-      {topic.note && <p class="topic-note">{topic.note}</p>}
-      <p class="topic-note">Details checked from each place's own website or the county or state page on Dec 8, 2026. {count} listings on this page.</p>
-    </div>
-  </article>
-</Base>
-
-<style is:global>
-  .topic { padding: 1.2rem 0 3rem; }
-  .topic .tile-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--forest); color: var(--gold); }
-  .topic .crumb { margin: 0 0 1rem; font-size: 0.95rem; }
-  .topic-head { display: flex; align-items: center; gap: 14px; margin-bottom: 0.6rem; }
-  .topic-head h1 { margin: 0; font-size: clamp(1.9rem, 8vw, 2.8rem); }
-  .topic-head .tile-icon { flex: none; }
-  .topic h2 { font-size: 1.35rem; margin: 1.8rem 0 0.6rem; }
-  .topic-bullets { padding-left: 1.2rem; margin: 0.6rem 0 0; }
-  .topic-bullets li { margin: 0.5rem 0; line-height: 1.5; }
-  .flag { margin: 0 0 0.6rem; padding: 0.7rem 0.9rem; border-radius: 12px; background: #fde8e2; border-left: 6px solid #cf5c2e; font-weight: 600; color: var(--ink); }
-  .sec-intro { margin: 0 0 0.6rem; color: var(--ink-soft); }
-  .topic-items { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 10px; }
-  .topic-items li { background: var(--paper); border: 2px solid var(--rule); border-radius: 14px; padding: 0.8rem 1rem; display: grid; gap: 3px; }
-  .topic-items strong { color: var(--forest); line-height: 1.25; }
-  .topic-items .addr, .topic-items .enote { color: var(--ink-soft); font-size: 0.93rem; line-height: 1.35; }
-  .topic-items .enote { color: var(--ink); }
-  .topic-items .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-  .topic-items .act { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--forest); color: var(--forest); font-weight: 700; font-size: 0.92rem; text-decoration: none; }
-  .topic-items .act-call { background: var(--forest); color: var(--sand); }
-  .topic-items .act:hover, .topic-items .act:focus-visible { border-color: var(--orange); }
-  .topic-links { display: grid; gap: 10px; margin: 1.4rem 0 0; }
-  .topic-links .btn { text-align: center; }
-  .listing-note { margin-top: 1.6rem; padding: 1rem; border-radius: 14px; background: var(--sand-deep); border-left: 6px solid var(--gold); }
-  .listing-note p { margin: 0.2rem 0; }
-  .topic-note { margin-top: 0.8rem; font-size: 0.88rem; color: var(--ink-soft); }
-  @media (min-width: 700px) { .topic-links { display: flex; flex-wrap: wrap; } }
-</style>
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <title>{topic.title} — Sarasota Tails</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={`${origin}${target}`} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <p>This page has moved. <a href={target}>Go to {topic.title}</a>.</p>
+  </body>
+</html>

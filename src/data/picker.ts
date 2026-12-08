@@ -1,5 +1,5 @@
 /**
- * Interest picker PREVIEW data (hidden under /preview/, not linked from the live site).
+ * Interest picker data: the home page tiles and the /topics/ pages.
  * Every listing below was checked on Dec. 8, 2026 against the business's own website
  * (or the county, state or city page for parks). Nothing here is an endorsement.
  * Hours are NOT listed, except where the place's own site states them.
@@ -163,7 +163,7 @@ export const topics: Topic[] = [
         { name: "Christina Turley Dog Park at Blackstone Park", address: "Palmetto, FL", note: "Sunrise to sunset unless posted. Same kind of weekday and last-Friday closures." },
       ]},
     ],
-    links: [{ label: "Leashed parks and trails for walks", href: "/preview/topics/pet-friendly-places/" }, { label: "More on dog-friendly rules", href: "/places/" }],
+    links: [{ label: "Leashed parks and trails for walks", href: "/topics/pet-friendly-places/" }, { label: "More on dog-friendly rules", href: "/places/" }],
     note: "Names and addresses from the county directories, checked Nov 30, 2026 (Brohard re-checked Dec 8). Dogs aren't allowed in playgrounds or athletic fields.",
   },
   {
