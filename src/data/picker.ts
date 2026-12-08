@@ -18,7 +18,7 @@ const COUNTY_PARKS = "https://www.sarasotacountyparks.com/parks-and-facilities/d
 
 export const topics: Topic[] = [
   {
-    slug: "lost-pet", title: "Lost pet", tile: "Lost pet", blurb: "Missing someone? Start here.", icon: "lost", listings: false,
+    slug: "lost-pet", title: "Lost pet", tile: "Lost pet", blurb: "Missing someone? Start here.", icon: "lost", listings: true,
     intro: "First, take a breath. Lost pets are often closer than you'd think, and neighbors really do help. Here's where to begin, and who to call.",
     bullets: [
       "Look through the house, garage and yard first. Cats are champion hiders.",
