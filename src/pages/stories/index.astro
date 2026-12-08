@@ -2,46 +2,26 @@
 import Base from "../../layouts/Base.astro";
 import Newsletter from "../../components/Newsletter.astro";
 import { market } from "../../data/market";
-import { stories } from "../../data/stories";
+import ChloeStory from "../../components/ChloeStory.astro";
 
 const title = `Stories — ${market.brand}`;
-const description = `Local stories about pets and people in ${market.regionName}. Nothing is published here until a person has checked the facts.`;
+const description = `True pet stories from ${market.regionName}, starting with Chloe, our Yorkshire terrier. Share your pet's story with us.`;
 ---
 
 <Base title={title} description={description} current="/stories/">
   <section class="page-hero">
     <div class="wrap prose">
       <p class="eyebrow">Stories</p>
-      <h1>Named animals. Real places. Costs you can check.</h1>
+      <h1>Pet stories from around Sarasota and Manatee</h1>
       <p class="lede">
-        This is the long-form side of {market.brand}. A story lands here only after a person has
-        verified the facts against official pages or the rescue itself — never from a draft alone.
+        True stories from local pet owners, starting with one of our own.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      {stories.length === 0 ? (
-        <div class="stories-empty">
-          <p>
-            No stories have been published yet. Week 0 drafts are being held until a human re-checks
-            them the day they go out. When the first one is ready, it will appear here.
-          </p>
-        </div>
-      ) : (
-        <ul class="story-list">
-          {stories.map((s) => (
-            <li>
-              <a href={`/stories/${s.slug}/`}>
-                {s.date && <p class="meta">{s.date}{s.place ? ` · ${s.place}` : ""}</p>}
-                <h2>{s.title}</h2>
-                <p>{s.summary}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
+      <ChloeStory headingLevel="h2" />
     </div>
   </section>
 

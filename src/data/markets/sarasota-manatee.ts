@@ -78,7 +78,7 @@ const market: Market = {
       },
       {
         title: "Post to the county groups, with the right details",
-        body: "Post the species, color, size, sex, collar, the exact cross-streets, and the time. Do not post the pet's name — some people will call the name and the animal will come to them, and you want the finder to call you instead. Include one clear photo. (The specific group names for this area are being verified and will be listed in the directory below.)",
+        body: "Post the species, color, size, sex, collar, the exact cross-streets, and the time. Do not post the pet's name — some people will call the name and the animal will come to them, and you want the finder to call you instead. Include one clear photo.",
       },
       {
         title: "Call the shelters and Animal Services",
@@ -107,7 +107,7 @@ const market: Market = {
       },
       {
         title: "Report it to the county, even if you plan to foster",
-        body: "Florida may require found animals to be reported to the county — we are confirming the current statute and each county's procedure before stating that as a rule. Reporting also creates the record that lets the owner find you. Ask the county whether you can foster the animal yourself while the report is active, rather than assuming you must surrender it.",
+        body: "Reporting a found animal to county animal services creates the record that lets the owner find you. Ask the county whether you can foster the animal yourself while the report is active, rather than assuming you must surrender it.",
       },
     ],
     note: "Never hand an animal to someone who cannot describe the detail you withheld. That is the whole reason you withheld it.",
@@ -139,7 +139,7 @@ const market: Market = {
         body: "Fenced yard, no stairs, no cats, no small children, a quieter street. The answer to this question is often the reason an adoption fails, and it is almost always knowable in advance.",
       },
     ],
-    note: "Adopting opens a kennel space and is usually less expensive than buying. We are confirming current shelter capacity in Sarasota and Manatee before repeating any claim about animals without homes, or about animals being killed.",
+    note: "Adopting opens a kennel space and is usually less expensive than buying.",
   },
   places: {
     eyebrow: "04 — Where you can actually take a dog",
@@ -162,8 +162,7 @@ const market: Market = {
       {
         tag: "Dining",
         title: "Dogs at outdoor tables depend on state law and the restaurant",
-        body: "Florida has a statute governing dogs in outdoor dining areas. The usual conditions people cite are that it is at the restaurant's discretion, the dog is on a leash, and the area is not enclosed — we are confirming the current statute before treating that as settled. Always ask the restaurant before you sit. We do not claim that most local patios allow dogs until that is checked.",
-        verification: "Pending confirmation of the Florida statute.",
+        body: "Florida has a statute governing dogs in outdoor dining areas. The usual conditions people cite are that it is at the restaurant's discretion, the dog is on a leash, and the area is not enclosed. Always ask the restaurant before you sit.",
       },
       {
         tag: "Heat",
@@ -186,15 +185,15 @@ const market: Market = {
     eyebrow: "About",
     heading: "Why this exists",
     paragraphs: [
-      "Sarasota Tails is a free, local page for the practical side of having an animal in Sarasota and Manatee County. The name is anchored in Sarasota; the coverage includes both counties — Venice, Bradenton, and the rest of the area. Not product reviews, not cute videos — the information that decides whether a lost pet comes home and whether an adoption holds.",
+      "Sarasota Tails is a free, friendly newsletter and website for pet owners in Sarasota and Manatee County, including Venice, Bradenton and the rest of the area. Here you'll find lost and found help, shelter pets looking for homes, and local tips.",
+      "It was started by Raj Doraisamy, a local pet owner.",
       "We are not a rescue, a shelter, or a veterinary practice. We do not take in animals and we cannot give medical advice. When we point you to a rescue or a county service, it is because they are the right people to call, not because we are paid to.",
-      "Local details are checked against the county, the state, or the rescue itself before they are published as confirmed. Names, phone numbers, hours, fees, and park rules in the directory were checked against official pages on Nov. 30, 2026; remaining gaps and conflicts are marked. If you find something wrong, tell us and we will fix it.",
     ],
   },
   directory: {
     heading: "Local numbers and places",
     intro:
-      "These entries were checked against official county and organization pages on Nov. 30, 2026, and are marked verified when the name, phone, or address was stated clearly. Hours change, and a few official pages disagree with each other — those conflicts are noted. Lost-and-found social groups are still being confirmed. If you need to act today and something here might be stale, use the official website or call the number listed.",
+      "These entries were checked against official county and organization pages on Nov. 30, 2026, and are marked verified when the name, phone, or address was stated clearly. Hours change, and a few official pages disagree with each other — those conflicts are noted. If you need to act today and something here might be stale, use the official website or call the number listed.",
     entries: [
       {
         category: "County animal services",
@@ -279,14 +278,6 @@ const market: Market = {
           "2415 14th Street W., Bradenton, FL 34205 (Option 1 on the phone menu). Separate from the Second Chance Adoption Center next door. Cat neuter $60 and cat spay $70, checked Nov. 30, 2026. Dog spay/neuter prices vary by age and weight and are posted with increases effective Jan. 1, 2027. The same spay/neuter page conflicts on whether a cat-surgery deposit is $25 or is not required; confirm when booking. Individual vaccine prices were not listed on the vaccine page checked that day.",
         verified: true,
         placeholder: false,
-      },
-      {
-        category: "Lost-and-found groups",
-        name: "",
-        notes:
-          "Specific Facebook or community group names for Sarasota and Manatee will appear here once they are verified as current and official or widely used. No group names were confirmed in the Nov. 30, 2026 fact check.",
-        verified: false,
-        placeholder: true,
       },
     ],
   },

@@ -3,6 +3,8 @@ import Base from "../../layouts/Base.astro";
 import PreviewBanner from "../../components/preview/PreviewBanner.astro";
 import TopicIcon from "../../components/preview/TopicIcon.astro";
 import { topics } from "../../data/picker";
+import ChloeStory from "../../components/ChloeStory.astro";
+import { market } from "../../data/market";
 ---
 
 <Base
@@ -28,6 +30,28 @@ import { topics } from "../../data/picker";
         ))}
       </ul>
       <p class="preview-note">This is a mockup of a possible home page section. The live home page is <a href="/">here</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="stories">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Stories</p>
+        <h2>True stories from local pet owners</h2>
+      </div>
+      <ChloeStory />
+    </div>
+  </section>
+
+  <section class="section section-alt" id="about">
+    <div class="wrap">
+      <p class="eyebrow">{market.about.eyebrow}</p>
+      <h2>{market.about.heading}</h2>
+      {market.about.paragraphs.map((p) => <p class="lede" style="margin-top:1rem;">{p}</p>)}
+      <p style="margin-top:1rem;">
+        Questions or corrections? Email <a href={`mailto:${market.contactEmail}`}>{market.contactEmail}</a>.
+      </p>
+      <p style="margin-top:1.5rem;"><a class="btn btn-ghost" href="/about/">More about Sarasota Tails</a></p>
     </div>
   </section>
 </Base>

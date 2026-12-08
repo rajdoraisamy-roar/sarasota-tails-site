@@ -1,0 +1,81 @@
+---
+/**
+ * Chloe's story (Raj's own dog; approved for use with her name and photo) plus
+ * a "Share your pet's story" call to action. Used on the home page Stories
+ * section, the Stories page, and the preview home.
+ * Wording follows the approved source (podcast/ep1-source.md, brand-kit/first-post-fb-ig.txt).
+ */
+interface Props {
+  /** Heading level for the story title. */
+  headingLevel?: "h2" | "h3";
+}
+const { headingLevel = "h3" } = Astro.props;
+const H = headingLevel;
+const shareHref = "mailto:sarasotatails@gmail.com?subject=" + encodeURIComponent("Share your pet's story");
+---
+
+<div class="chloe-story">
+  <figure class="chloe-photo">
+    <img src="/images/chloe.jpg" alt="Chloe, a small Yorkshire terrier, sitting on the arm of a sofa." width="828" height="1000" loading="lazy" />
+  </figure>
+  <div class="chloe-text">
+    <H>Chloe's story</H>
+    <p>
+      This is Chloe, our Yorkshire terrier. She got out one night on our street in Nokomis.
+      We drove up and down the street late into the night, calling and looking, until we finally found her.
+    </p>
+    <div class="share-story">
+      <p class="share-story-title">Share your pet's story</p>
+      <p>
+        Does your pet have a story from around Sarasota or Manatee? We'd love to hear it.
+        Send it to <a href={shareHref}>sarasotatails@gmail.com</a>.
+      </p>
+      <p class="share-story-actions">
+        <a class="btn btn-primary" href={shareHref}>Share your pet's story</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .chloe-story {
+    display: grid;
+    gap: 1.2rem;
+    align-items: start;
+    background: var(--paper, #fffdf8);
+    border: 2px solid var(--rule, #e6dcc8);
+    border-radius: 18px;
+    padding: 1.1rem;
+  }
+  .chloe-photo { margin: 0; }
+  .chloe-photo img {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 14px;
+  }
+  .chloe-text > :global(h2),
+  .chloe-text > :global(h3) { margin: 0 0 0.5rem; }
+  .chloe-text > p { margin: 0; font-size: 1.08rem; line-height: 1.55; }
+  .share-story {
+    margin-top: 1.2rem;
+    padding: 1rem;
+    border-radius: 14px;
+    background: var(--sand-deep, #efe4d4);
+    border-left: 6px solid var(--gold, #d9a441);
+  }
+  .share-story p { margin: 0.3rem 0; }
+  .share-story-title {
+    font-family: 'Fraunces Variable', Fraunces, Georgia, serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--forest, #16302a);
+  }
+  .share-story-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 0.8rem !important; }
+  @media (min-width: 700px) {
+    .chloe-story { grid-template-columns: 280px 1fr; gap: 1.8rem; padding: 1.5rem; }
+  }
+</style>

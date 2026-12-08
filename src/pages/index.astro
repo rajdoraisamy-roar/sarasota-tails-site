@@ -5,7 +5,7 @@ import Newsletter from "../components/Newsletter.astro";
 import Directory from "../components/Directory.astro";
 import FollowAlong from "../components/FollowAlong.astro";
 import { market } from "../data/market";
-import { stories } from "../data/stories";
+import ChloeStory from "../components/ChloeStory.astro";
 import { podcast } from "../data/podcast";
 ---
 
@@ -136,26 +136,9 @@ import { podcast } from "../data/podcast";
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Stories</p>
-        <h2>What is happening here, with names and costs you can check.</h2>
+        <h2>True stories from local pet owners</h2>
       </div>
-      {stories.length === 0 ? (
-        <p class="stories-teaser">
-          The first local stories will appear here after a person re-checks the facts the day they
-          are published. <a href="/stories/">See the stories page</a> for the same honest empty state.
-        </p>
-      ) : (
-        <ul class="story-list">
-          {stories.slice(0, 3).map((s) => (
-            <li>
-              <a href={`/stories/${s.slug}/`}>
-                {s.date && <p class="meta">{s.date}</p>}
-                <h3>{s.title}</h3>
-                <p>{s.summary}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
+      <ChloeStory />
     </div>
   </section>
 

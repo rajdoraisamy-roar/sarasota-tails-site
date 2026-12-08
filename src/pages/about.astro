@@ -23,18 +23,14 @@ import { market } from "../data/market";
       <div class="prose">
       {market.about.paragraphs.map((p) => <p>{p}</p>)}
       <p>
-        Corrections: <a href={`mailto:${market.contactEmail}`}>{market.contactEmail}</a>.
-        This is the project's contact address, not a shelter intake line.
+        Questions or corrections? Email <a href={`mailto:${market.contactEmail}`}>{market.contactEmail}</a>.
       </p>
       <h2 id="follow">Follow along</h2>
-      <p>
-        The same accounts are linked in the footer of every page.
-      </p>
       <SocialLinks class="about-social" />
 
       <h2 id="credits">Photographs</h2>
       <p>
-        Every photograph on this site is a licensed stock image. None of them are animals, places, or people from {market.regionName}, and they should not be read as local documentation. They are here for warmth, not as evidence.
+        The photographs credited below are licensed stock images from Unsplash. None of them are animals, places, or people from {market.regionName}. The photo of Chloe on the <a href="/stories/">Stories</a> page is a family photo.
       </p>
       <ul>
         {market.photos.map((photo) => (
@@ -42,17 +38,12 @@ import { market } from "../data/market";
             {photo.photographer ? (
               <>Photo by <a href={photo.pageUrl}>{photo.photographer}</a> on Unsplash.</>
             ) : (
-              <><a href={photo.pageUrl}>Photograph on Unsplash</a>. The photographer's name was not independently confirmed at build time — use the Unsplash page for the official byline.</>
+              <><a href={photo.pageUrl}>Photograph on Unsplash</a>.</>
             )}
-            {photo.note && <> {photo.note}</>}
           </li>
         ))}
       </ul>
 
-      <h2>A note on what is still being checked</h2>
-      <p>
-        The practical checklists (search the house, walk the block, withhold an identifying detail) are general advice. Named county departments, phone numbers, hold periods, park lists, community groups, beach rules, and legal requirements are only published as confirmed after they are verified. Until then they appear as placeholders or as clearly marked pending items. We would rather leave a gap than invent a phone number.
-      </p>
       </div>
     </div>
   </section>
