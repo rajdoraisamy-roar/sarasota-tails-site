@@ -5,6 +5,8 @@ import { siteConfig } from "../data/config";
 
 const newsletterLive = Boolean(siteConfig.newsletter.formUrl && siteConfig.newsletter.provider !== "none");
 const analyticsOn = siteConfig.analytics.provider !== "none";
+const providerNames: Record<string, string> = { cloudflare: "Cloudflare Web Analytics", plausible: "Plausible Analytics", ga4: "Google Analytics" };
+const providerName = providerNames[siteConfig.analytics.provider] ?? siteConfig.analytics.provider;
 ---
 
 <Base
@@ -17,7 +19,7 @@ const analyticsOn = siteConfig.analytics.provider !== "none";
       <p class="eyebrow">Privacy</p>
       <h1>How we handle your information</h1>
       <p class="lede" style="margin-top:1rem;">
-        This page will stay current with whatever tools are actually turned on. The Thursday email signup is live. Analytics are not.
+        This page will stay current with whatever tools are actually turned on. The Thursday email signup is live. {analyticsOn ? `Analytics: ${providerName}.` : "Analytics are not."}
       </p>
     </div>
   </header>
@@ -45,7 +47,7 @@ const analyticsOn = siteConfig.analytics.provider !== "none";
       <h2>Analytics</h2>
       {analyticsOn ? (
         <p>
-          This site currently uses {siteConfig.analytics.provider} to understand how many people visit, which pages they read, and (if configured) whether they used the signup form. We use this to improve the page, not to build advertising profiles.
+          This site currently uses {providerName} to understand how many people visit, which pages they read, and (if configured) whether they used the signup form. We use this to improve the page, not to build advertising profiles.
         </p>
       ) : (
         <p>
