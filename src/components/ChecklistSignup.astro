@@ -5,7 +5,7 @@ interface Props { context?: "lost" | "found" }
 const { context = "lost" } = Astro.props;
 const cfg = siteConfig.newsletter;
 const live = Boolean(cfg.formUrl && cfg.provider !== "none");
-const byEmail = Boolean((cfg as { checklistByEmail?: boolean }).checklistByEmail);
+const byEmail = Boolean(cfg.checklistByEmail);
 const id = `checklist-email-${context}`;
 const heading = context === "lost" ? "Want this as a printable checklist?" : "Keep a lost-pet checklist handy";
 const intro = context === "lost"
@@ -26,14 +26,14 @@ const intro = context === "lost"
       ))}
       <label for={id}>
         {byEmail
-          ? "Or have us email it to you, along with our friendly Thursday pet newsletter:"
+          ? "Or pop in your email and we'll send it to you:"
           : "And if you'd like a friendly pet note from your neighbors each Thursday:"}
       </label>
       <div class="row">
         <input id={id} type="email" name={cfg.emailFieldName} required autocomplete="email" inputmode="email" placeholder="you@example.com" />
         <button class="btn" type="submit">{byEmail ? "Email me the checklist" : "Sign me up"}</button>
       </div>
-      <p class="form-legal">Free. Unsubscribe anytime. See the <a href="/privacy/">privacy page</a>.</p>
+      <p class="form-legal">{byEmail && "Confirm your email and the checklist downloads right away. "}Free. Unsubscribe anytime. See the <a href="/privacy/">privacy page</a>.</p>
     </form>
   )}
 </aside>

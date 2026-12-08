@@ -37,14 +37,14 @@ export const siteConfig = {
      * checklist PDF. Until then the Lost/Found box offers a direct download and
      * a plain newsletter signup, so nothing on the page over-promises.
      */
-    checklistByEmail: false,
+    checklistByEmail: true,
   },
 
   /**
    * Google Search Console HTML-tag verification. Paste only the content value
    * of the meta tag (not the whole tag), then rebuild. Empty = no tag.
    */
-  googleSiteVerification: "",
+  googleSiteVerification: "XcJIqMX0DGy1aerVSK0Z4f6IxP8xZAdqF6HTRlEQyKE",
 
   analytics: {
     provider: "none" as AnalyticsProvider,
