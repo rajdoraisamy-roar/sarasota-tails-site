@@ -175,7 +175,7 @@ const market: Market = {
   },
   newsletter: {
     eyebrow: "05 — The weekly email",
-    heading: "Get the Thursday email",
+    heading: "Get Sarasota Tails Weekly",
     body: "Lost and found pets, local pet news, and what needs a home in Sarasota & Manatee. One short email a week.",
     ctaLabel: "Sign me up",
     cadence: "Thursday",
