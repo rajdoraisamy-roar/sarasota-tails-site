@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import Newsletter from "../components/Newsletter.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import { market } from "../data/market";
+---
+
+<Base
+  title={`Help spread the word — ${market.brand}`}
+  description={`Simple ways for ${market.regionName} pet owners, neighbors, shelters, vets and groomers to help ${market.brand} reach more local pet people.`}
+  current="/help/"
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Home</a> / Help spread the word</p>
+      <p class="eyebrow">Neighbors helping neighbors</p>
+      <h1>Help spread the word</h1>
+      <p class="lede" style="margin-top:1rem;">
+        {market.brand} is a free page for pet owners in Sarasota and Manatee County. The more local pet people who know about it, the more lost pets find their way home and the more shelter animals find homes. If you love animals, here are a few easy ways to help.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="prose">
+      <p>
+        Whether you're a pet owner, a neighbor, or you work at a shelter, a vet clinic or a grooming salon, any of these helps.
+      </p>
+
+      <h2>Ways to help</h2>
+      <ol>
+        <li>
+          <strong>Follow along.</strong> Find us on the channels below, and like or comment when a post is useful to you.
+          <SocialLinks class="help-social" />
+        </li>
+        <li>
+          <strong>Share a post.</strong> Share one of our posts, or the free <a href="/lost/">lost-pet checklist</a>, with one real sentence in your own words about why it matters to you.
+        </li>
+        <li>
+          <strong>Pass along the weekly email.</strong> <a href="/#community">Sign up for Sarasota Tails Weekly</a>, and mention it to a neighbor with a dog or cat.
+        </li>
+        <li>
+          <strong>Send us something.</strong> Your own pet's story, a local shelter event, or a correction: email <a href={`mailto:${market.contactEmail}`}>{market.contactEmail}</a>.
+        </li>
+      </ol>
+
+      <h2>Three simple ground rules</h2>
+      <ol>
+        <li>Be yourself and speak in your own words.</li>
+        <li>Never make anything up: no invented pets, stories, or numbers.</li>
+        <li>If someone asks who runs it, answer honestly. {market.brand} was started by Raj Doraisamy, a local pet owner, and it is not a rescue or a vet.</li>
+      </ol>
+
+      <p>
+        Thank you for helping. Every share helps a local pet find its way home.
+      </p>
+      </div>
+    </div>
+  </section>
+  <Newsletter />
+</Base>
