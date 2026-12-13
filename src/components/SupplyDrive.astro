@@ -1,0 +1,31 @@
+---
+import { supplyDrive as d } from "../data/event";
+---
+
+<section class="section supply-drive" id="supply-drive" aria-labelledby="supply-drive-heading">
+  <div class="wrap">
+    <div class="drive-card">
+      <p class="eyebrow">{d.eyebrow}</p>
+      <h2 id="supply-drive-heading">{d.heading}</h2>
+      <p class="kicker">{d.intro}</p>
+      <ul class="drive-facts">
+        <li><strong>When:</strong> {d.dates}</li>
+        <li><strong>Drop off:</strong> {d.where}</li>
+        <li>
+          <strong>Hosts:</strong> <a href={d.rooftop.site} target="_blank" rel="noopener noreferrer">{d.rooftop.name}</a>
+          &amp; <a href={d.pistil.site} target="_blank" rel="noopener noreferrer">{d.pistil.name}</a>
+        </li>
+        <li>
+          <strong>Benefiting:</strong> <a href={d.beneficiary.site} target="_blank" rel="noopener noreferrer">{d.beneficiary.name}</a>
+        </li>
+      </ul>
+      <p class="drive-ask">{d.ask}</p>
+      <div class="drive-actions">
+        <a class="btn btn-primary" href={d.rooftop.instagram} target="_blank" rel="noopener noreferrer">Follow {d.rooftop.handle}</a>
+        <a class="btn btn-ghost" href={d.pistil.instagram} target="_blank" rel="noopener noreferrer">Follow {d.pistil.handle}</a>
+        <a class="btn btn-ghost" href={d.rooftop.site} target="_blank" rel="noopener noreferrer">Visit Rooftop Collective</a>
+      </div>
+      <p class="note">{d.note}</p>
+    </div>
+  </div>
+</section>
