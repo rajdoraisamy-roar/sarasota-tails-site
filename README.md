@@ -66,5 +66,6 @@ The site is live at https://sarasotatails.com. Do not change repository Pages se
 - `/adopt/` five questions
 - `/places/` beaches, parks, dining, heat
 - `/podcast/` Episode 1 on Spotify, with an AI-voice disclosure
+- `/shop/` handy pet gear for local life, with plain Chewy links
 - `/about/` purpose, credits, verification policy
 - `/privacy/` newsletter and analytics disclosure
