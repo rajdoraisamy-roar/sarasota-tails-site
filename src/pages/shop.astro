@@ -1,0 +1,98 @@
+---
+import Base from "../layouts/Base.astro";
+import Newsletter from "../components/Newsletter.astro";
+import { market } from "../data/market";
+---
+
+<Base
+  title={`The Sarasota Tails Shop — ${market.brand}`}
+  description="Handy pet gear for life with animals around Sarasota and Manatee: lost-pet ID, sunny walks, Florida heat, days on the water, storm season, and indoor cats."
+  current="/shop/"
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Home</a> / Shop</p>
+      <p class="eyebrow">Shop</p>
+      <h1>The Sarasota Tails Shop</h1>
+      <p class="lede" style="margin-top:1rem;">
+        Welcome, neighbor. This is where we gather the pet gear we think is genuinely handy for life with animals around Sarasota and Manatee: bringing a lost pet home, long sunny walks, hot afternoons, days on the water, storm season, and our indoor cats.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="prose">
+      <p>
+        We keep it short and practical. Every pick links straight to the store that sells it, so you can check sizes, colors and current prices there.
+      </p>
+
+      <h2>Bringing them home safe</h2>
+      <p>
+        If a pet ever slips out, the first hour matters most. Our sixty-minute checklist walks you through it: <a href="https://sarasotatails.com/lost/">The first sixty minutes</a>. A few simple things make it easier for a finder to reach you.
+      </p>
+      <ol>
+        <li>
+          <strong>An engraved ID tag.</strong> Your pet's name and your phone number, right on the collar. <a href="https://www.chewy.com/gotags-round-shaped-personalized/dp/3884550" target="_blank" rel="noopener noreferrer">GoTags engraved silicone ID tag on Chewy</a>
+        </li>
+        <li>
+          <strong>An AirTag collar holder.</strong> Keeps an Apple AirTag snug on the collar so you can see where your pet is. <a href="https://www.chewy.com/pawfurever-waterproof-dog-cat-airtag/dp/1080454" target="_blank" rel="noopener noreferrer">PawFurEver waterproof AirTag collar holder on Chewy</a>
+        </li>
+        <li>
+          <strong>A GPS tracker.</strong> For pets who are real escape artists, a GPS tracker adds another way to find them. This one needs a subscription for the tracking service. <a href="https://www.chewy.com/petsafe-dog-gps-activity-tracker-blue/dp/3786054" target="_blank" rel="noopener noreferrer">PetSafe Dog GPS &amp; Activity Tracker on Chewy</a>
+        </li>
+      </ol>
+
+      <h2>Walks and park days</h2>
+      <ol>
+        <li>
+          <strong>A no-pull harness.</strong> Kinder on the neck when your dog spots a squirrel or a neighbor's pup. <a href="https://www.chewy.com/red-dingo-no-pull-dog-harness/dp/845054" target="_blank" rel="noopener noreferrer">Red Dingo No Pull Dog Harness on Chewy</a>
+        </li>
+        <li>
+          <strong>A collapsible water bottle.</strong> Florida walks get warm fast, so bring a drink for your dog. <a href="https://www.chewy.com/puppington-collapsible-silicone-dog/dp/3305230" target="_blank" rel="noopener noreferrer">Puppington collapsible silicone dog water bottle on Chewy</a>
+        </li>
+      </ol>
+
+      <h2>Cool comfort in the Florida heat</h2>
+      <ol>
+        <li>
+          <strong>A cooling mat.</strong> A cool spot to stretch out on hot afternoons. <a href="https://www.chewy.com/arf-pets-self-cooling-solid-gel-dog/dp/139376" target="_blank" rel="noopener noreferrer">Arf Pets self-cooling gel mat on Chewy</a>
+        </li>
+      </ol>
+
+      <h2>Days on the water</h2>
+      <ol>
+        <li>
+          <strong>A dog life jacket.</strong> For boat days, paddle trips and dogs who are still learning to swim with confidence. <a href="https://www.chewy.com/ruffwear-confluence-dog-life-jacket/dp/1772382" target="_blank" rel="noopener noreferrer">Ruffwear Confluence Dog Life Jacket on Chewy</a>
+        </li>
+        <li>
+          <strong>An easy-on life jacket.</strong> A simpler style with a grab handle. <a href="https://www.chewy.com/frisco-easy-on-dog-life-jacket/dp/877054" target="_blank" rel="noopener noreferrer">Frisco Easy On Dog Life Jacket on Chewy</a>
+        </li>
+      </ol>
+
+      <h2>Storm season ready</h2>
+      <ol>
+        <li>
+          <strong>A pet first aid kit.</strong> Good to have at home and in the car, storm season or not. <a href="https://www.chewy.com/labra-pet-first-aid-kit-dogs/dp/249767" target="_blank" rel="noopener noreferrer">Labra Pet First Aid Kit for Dogs on Chewy</a>
+        </li>
+        <li>
+          <strong>A travel kennel.</strong> Keeps small pets secure for car rides and evacuation days. <a href="https://www.chewy.com/petmate-vari-dog-cat-kennel/dp/101579" target="_blank" rel="noopener noreferrer">Petmate Vari Kennel on Chewy</a>
+        </li>
+      </ol>
+
+      <h2>For the cats</h2>
+      <ol>
+        <li>
+          <strong>A window perch.</strong> A sunny seat for bird-watching from indoors, a nice way to keep curious cats happily inside. <a href="https://www.chewy.com/kh-pet-products-window-lounger-cat/dp/613502" target="_blank" rel="noopener noreferrer">K&amp;H Window Lounger cat perch on Chewy</a>
+        </li>
+      </ol>
+
+      <h2>A note from us</h2>
+      <p>
+        Have a favorite piece of pet gear we should know about? Send it our way at <a href="mailto:sarasotatails@gmail.com">sarasotatails@gmail.com</a>. We love hearing from neighbors.
+      </p>
+      </div>
+    </div>
+  </section>
+  <Newsletter />
+</Base>
