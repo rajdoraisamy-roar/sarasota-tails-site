@@ -1,0 +1,203 @@
+---
+import Base from "../layouts/Base.astro";
+import Newsletter from "../components/Newsletter.astro";
+import { market } from "../data/market";
+
+const mapsUrl = (address: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+
+const sarasotaParks = [
+  {
+    name: "Brohard Paw Park (dog beach), Venice",
+    address: "1850 Harbor Drive S., Venice, FL 34285",
+    details:
+      "Fenced dog play yard leading to the only beach area in Sarasota County where dogs are allowed; dog waste bags, showers, drinking fountains for people and dogs; open daily 7 a.m. to dusk",
+    sourceLabel: "City of Venice — Brohard Paw Park",
+    sourceUrl: "https://www.venicegov.com/things-to-do/parks-and-beaches/brohard-paw-park",
+  },
+  {
+    name: "17th Street Park (Paw Park), Sarasota",
+    address: "4570 and 4730 17th St., Sarasota, FL 34235",
+    details:
+      "Listed with Dog Park amenity; park hours 6 a.m. to 10 p.m. (The county bag-station list shows 4730 17th St.)",
+    sourceLabel: "Sarasota County — 17th Street Park",
+    sourceUrl: "https://www.scgov.net/Home/Components/FacilityDirectory/FacilityDirectory/30/",
+  },
+  {
+    name: "Arlington Park (dog park), Sarasota",
+    address: "2650 Waldemere St., Sarasota, FL 34239",
+    details: "Dog park, dog waste station, dog water fountain; park hours 5 a.m. to 11 p.m.",
+    sourceLabel: "City of Sarasota Parks — Arlington Park",
+    sourceUrl: "https://www.letsplaysarasota.com/parks/arlington-park-5357",
+  },
+  {
+    name: "Bay Street Park, Osprey",
+    address: "300 Bay St., Osprey, FL 34229",
+    details: "Listed with Dog Park amenity; category Dog Parks",
+    sourceLabel: "Sarasota County — Bay Street Park",
+    sourceUrl: "https://www.scgov.net/Home/Components/FacilityDirectory/FacilityDirectory/614/",
+  },
+  {
+    name: "Lakeview Park, Sarasota",
+    address: "7255 Hand Road, Sarasota, FL 34241",
+    details: "Listed with Dog Park amenity; park hours 6 a.m. to sunset",
+    sourceLabel: "Sarasota County — Lakeview Park",
+    sourceUrl: "https://www.scgov.net/Home/Components/FacilityDirectory/FacilityDirectory/576/",
+  },
+  {
+    name: "Woodmere Park, Venice",
+    address: "3951 Woodmere Park Blvd., Venice, FL 34293",
+    details: "Listed with Dog Park amenity; park hours 6 a.m. to 10 p.m.",
+    sourceLabel: "Sarasota County — Woodmere Park",
+    sourceUrl: "https://www.scgov.net/Home/Components/FacilityDirectory/FacilityDirectory/480/",
+  },
+  {
+    name: "Urfer Park (on leash), Sarasota",
+    address: "4000 Honore Ave., Sarasota, FL 34232",
+    details: "Listed as on-leash with a pet-waste bag station",
+    sourceLabel: "Sarasota County — Dog Parks and Dog-friendly Parks",
+    sourceUrl: "https://sarasotacountyfl.qscend.com/311/knowledgebase/article/1021",
+  },
+];
+
+const manateeParks = [
+  {
+    name: "Laurie Crawford Dog Park (at G.T. Bray Park), Bradenton",
+    address: "2802 51st St W, Bradenton, FL 34209",
+    details:
+      "Fenced off-leash dog park with separate large and small dog areas; sunrise to sunset; closed for maintenance Mondays 7–10 a.m. (new areas), Thursdays 7–10 a.m. (old areas), and the last Friday of each month from 2 p.m. until 7 a.m. Saturday for pesticide spraying",
+    sourceLabel: "Manatee County — Laurie Crawford Dog Park",
+    sourceUrl: "https://www.mymanatee.org/connect/locations/location-details/laurie-crawford-dog-park",
+  },
+  {
+    name: "Christina Turley Dog Park (at Blackstone Park), Palmetto",
+    address: "2112 14th Ave W, Palmetto, FL 34221",
+    details:
+      "Separate parks for small and large dogs; sunrise to sunset; dogs must be licensed with current rabies vaccination",
+    sourceLabel: "Manatee County — Blackstone Park",
+    sourceUrl: "https://www.mymanatee.org/connect/locations/location-details/blackstone-park",
+  },
+];
+---
+
+<Base
+  title={`Sarasota Dog-Friendly Map — ${market.brand}`}
+  description="Verified dog parks and dog-beach info for Sarasota and Manatee County. Always follow posted rules."
+  current="/dog-friendly-map/"
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Home</a> / Dog-Friendly Map</p>
+      <p class="eyebrow">Dog parks</p>
+      <h1>Sarasota Dog-Friendly Map</h1>
+      <p class="lede" style="margin-top:1rem;">
+        Verified dog parks and dog-beach info for Sarasota and Manatee County. Always follow posted rules.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <h2>Sarasota County dog parks and dog beach (verified)</h2>
+      <ol class="park-list">
+        {sarasotaParks.map((park) => (
+          <li>
+            <strong>{park.name}</strong>
+            <span class="addr">
+              Address:{" "}
+              <a href={mapsUrl(park.address)} rel="noopener" target="_blank">{park.address}</a>
+            </span>
+            <span class="details">{park.details}</span>
+            <span class="source">
+              Source:{" "}
+              <a href={park.sourceUrl} rel="noopener noreferrer" target="_blank">{park.sourceLabel}</a>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p class="county-note">
+        Sarasota County separates "Dog Parks" (off leash inside fenced areas, with separate small and large dog areas) from "Dog-friendly Parks" (dogs on a leash of 6 feet or less in designated areas). Source:{" "}
+        <a href="https://sarasotacountyfl.qscend.com/311/knowledgebase/article/1021" rel="noopener noreferrer" target="_blank">Sarasota County — Dog Parks and Dog-friendly Parks</a>.
+      </p>
+
+      <h2>Manatee County dog parks (verified)</h2>
+      <ol class="park-list" start="8">
+        {manateeParks.map((park) => (
+          <li>
+            <strong>{park.name}</strong>
+            <span class="addr">
+              Address:{" "}
+              <a href={mapsUrl(park.address)} rel="noopener" target="_blank">{park.address}</a>
+            </span>
+            <span class="details">{park.details}</span>
+            <span class="source">
+              Source:{" "}
+              <a href={park.sourceUrl} rel="noopener noreferrer" target="_blank">{park.sourceLabel}</a>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p class="county-note">
+        Manatee County beaches: Pets are not allowed on Manatee County beaches, boardwalks, and adjacent walking paths, except service dogs. Source:{" "}
+        <a href="https://manateecountyfl.qscend.com/311/knowledgebase/article/1007832" rel="noopener noreferrer" target="_blank">Manatee County — Are dogs allowed on the beaches?</a>
+      </p>
+
+      <p class="map-footer">
+        Sarasota Tails · Sarasota and Manatee County, Florida · sarasotatails.com · Not a rescue, shelter, or veterinary practice.
+      </p>
+    </div>
+  </section>
+  <Newsletter />
+</Base>
+
+<style>
+  h2 {
+    font-size: 1.35rem;
+    margin: 1.8rem 0 0.6rem;
+  }
+  h2:first-child { margin-top: 0; }
+  .park-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.6rem 0 0;
+    display: grid;
+    gap: 10px;
+    counter-reset: park;
+  }
+  .park-list li {
+    background: var(--paper);
+    border: 2px solid var(--rule);
+    border-radius: 14px;
+    padding: 0.8rem 1rem;
+    display: grid;
+    gap: 3px;
+    counter-increment: park;
+  }
+  .park-list strong {
+    color: var(--forest);
+    line-height: 1.25;
+  }
+  .park-list strong::before {
+    content: counter(park) ". ";
+    color: var(--orange);
+  }
+  .park-list[start="8"] { counter-reset: park 7; }
+  .addr, .details, .source {
+    color: var(--ink-soft);
+    font-size: 0.93rem;
+    line-height: 1.35;
+  }
+  .details { color: var(--ink); }
+  .county-note {
+    margin-top: 1.2rem;
+    padding: 1rem;
+    border-radius: 14px;
+    background: var(--sand-deep);
+    border-left: 6px solid var(--gold);
+  }
+  .map-footer {
+    margin-top: 1.8rem;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+</style>

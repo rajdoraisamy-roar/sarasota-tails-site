@@ -65,6 +65,7 @@ The site is live at https://sarasotatails.com. Do not change repository Pages se
 - `/found/` found-animal steps
 - `/adopt/` five questions
 - `/places/` beaches, parks, dining, heat
+- `/dog-friendly-map/` verified dog parks and dog-beach info for Sarasota and Manatee County
 - `/podcast/` Episode 1 on Spotify, with an AI-voice disclosure
 - `/shop/` handy pet gear for local life, with plain Chewy links
 - `/about/` purpose, credits, verification policy
